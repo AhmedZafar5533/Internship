@@ -1,0 +1,47 @@
+const LocalStrategy = require("passport-local").Strategy;
+const User = require("../models/user");
+const bcrypt = require("bcrypt");
+
+module.exports = function (passport) {
+  passport.use(
+    new LocalStrategy(
+      { usernameField: "email" },
+      async (email, password, done) => {
+        try {
+          console.log("Received:", email.toLowerCase(), password);
+          const lowerCasedEmail = email.toLowerCase();
+          const user = await User.findOne({ email: lowerCasedEmail });
+
+          if (!user)
+            return done(null, false, {
+              message: "Invalid email or password",
+            });
+          // const isMatch = user.password === password;
+
+          const isMatch = await bcrypt.compare(password, user.password);
+          if (!isMatch)
+            return done(null, false, {
+              message: "Invalid email or password",
+            });
+
+          return done(null, user);
+        } catch (err) {
+          return done(err);
+        }
+      }
+    )
+  );
+
+  passport.serializeUser((user, done) => {
+    done(null, user.id);
+  });
+
+  passport.deserializeUser(async (id, done) => {
+    try {
+      const user = await User.findById(id).select("-password");
+      done(null, user);
+    } catch (err) {
+      done(err, null);
+    }
+  });
+};

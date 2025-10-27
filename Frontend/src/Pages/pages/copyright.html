@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Baral Colony Complaint System</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0px auto;
+        }
+
+        /*Header*/
+
+        header {
+            position: relative;
+            height: 20vh;
+            overflow: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0px auto;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 90%;
+            position: relative;
+            top: 0%;
+            left: 50%;
+            transform: translate(-50%, -0%);
+        }
+
+        .navbar ul {
+            display: block;
+            position: fixed;
+            top: 0px;
+            left: -250px;
+            width: 180px;
+            z-index: 1000;
+            transition: left 0.5s ease-in-out;
+            background-color: white;
+            padding: 30px 10px 10px 10px;
+            border-radius: 0px 0px 5px 0px;
+        }
+
+        .navbar ul li {
+            display: block;
+            text-align: center;
+            list-style: none;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.5s ease;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            border-bottom: 2px solid white;
+        }
+
+        .navbar .fa-solid {
+            display: block;
+            cursor: pointer;
+        }
+
+        .navbar .fa-square-xmark {
+            font-size: 20px;
+            color: white;
+            float: right;
+            position: relative;
+            top: -40px;
+        }
+
+        .navbar .fa-bars {
+            font-size: 25px;
+            color: #636AE8;
+        }
+
+        .topBar-btn {
+            color: white;
+            border: 2px solid #636AE8;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-weight: bold;
+            background-color: #636AE8;
+            border-radius: 5px;
+            transition: 0.5s ease;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .topBar-btn:hover {
+            background-color: transparent;
+            color: #636AE8;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.0);
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 50px;
+        }
+
+        .sub-heading {
+            color: #636AE8;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            padding-top: 20px;
+        }
+
+        /*Footer*/
+        .footer {
+            background-color: rgb(240, 239, 239);
+            padding: 40px 20px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #636AE8;
+            padding-bottom: 20px;
+        }
+
+        .footer-1 img {
+            height: 100px;
+            margin-bottom: 10px;
+        }
+
+        .footer-1 p {
+            max-width: 300px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-2,
+        .footer-3 {
+            min-width: 200px;
+        }
+
+        .footer-2 h4,
+        .footer-3 h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #636AE8;
+        }
+
+        .footer-2 li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .footer-2 li a {
+            text-decoration: none;
+            color: black;
+            transition: color 0.3s ease;
+        }
+
+        .footer-2 li a:hover {
+            color: #636AE8;
+        }
+
+        .contact-info .info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-info .info i {
+            margin-right: 10px;
+            color: #636AE8;
+            font-size: 16px;
+        }
+
+        .contact-info .info p {
+            margin: 0;
+            font-size: 14px;
+            color: black;
+        }
+
+        .bottom p {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888888;
+            border-top: 1px solid #636AE8;
+            padding-top: 15px;
+        }
+
+        /*CopyRight*/
+        .background-image-copyright {
+            background-image: url(images/project2.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 50vh;
+            margin-top: 20px;
+        }
+
+        .opacity {
+            background-color: rgba(0, 0, 0, 0.6);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .style-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: rgb(240, 239, 239);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            position: relative;
+            bottom: 80px;
+        }
+
+        .style-container h3 {
+            font-size: 20px;
+            margin-top: 30px;
+            color: #636AE8;
+        }
+
+        .style-container p {
+            margin: 10px 0;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .style-container {
+                margin-top: 10px;
+            }
+        }
+
+        @media only screen and (min-width: 769px) and (max-width:900px) {
+            .style-container {
+                margin-top: 10px;
+            }
+        }
+
+        @media only screen and (min-width:901px) and (max-width: 1200px) {
+            .style-container {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!--Header + Hero Section-->
+    <header>
+        <nav class="navbar">
+            <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+            <div class="logo">
+                <a href="Home.html"><img src="images/wapda logo.png" alt="Wapda logo"></a>
+            </div>
+            <a class="topBar-btn" href="">Login</a>
+            <ul id="sidemenu" style="background-color: #636AE8;">
+                <li class="hover-underline"><a href="aboutUs.html">About Us</a></li>
+                <i class="fa-solid fa-square-xmark" onclick="closemenu()"></i>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <div class="background-image-copyright">
+            <div class="opacity">
+                <h2>CopyRight</h2>
+            </div>
+        </div>
+        <div class="style-container">
+
+            <p>© 2025 WAPDA Complaint System. All rights reserved.</p>
+
+            <p>This website and its content, including but not limited to text, graphics, logos, icons, images,
+                audio/video clips, software, and digital downloads, are the property of the WAPDA Complaint System or
+                its licensors and are protected by applicable copyright laws.</p>
+
+            <h3>1. Use of Content</h3>
+            <p>You may view, download, and print content from this site for personal, non-commercial use only, provided
+                you do not modify or remove any copyright or proprietary notices.</p>
+
+            <h3>2. Restrictions</h3>
+            <p>You may not:</p>
+            <ul>
+                <li>Republish or redistribute any content from this website without explicit permission</li>
+                <li>Use our materials for commercial purposes or public distribution</li>
+                <li>Modify or alter our materials in any way</li>
+            </ul>
+
+            <h3>3. Violations</h3>
+            <p>Any unauthorized use of this website’s content may violate copyright, trademark, and other applicable
+                laws. Legal action may be taken against those who infringe on these rights.</p>
+
+            <h3>4. Reporting Infringement</h3>
+            <p>If you believe your intellectual property rights have been violated by content on this site, please
+                contact us with detailed information so we can address the issue appropriately.</p>
+        </div>
+    </section>
+
+
+    <!--footer-->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-1">
+                <a href="Home.html"><img src="images/wapda logo.png" alt="Wapda logo"></a>
+                <p>Serving the Baral WAPDA community with reliable water and power services. Stay connected, informed,
+                    and supported — all in one place.</p>
+            </div>
+            <div class="footer-2">
+                <h4>Quick Links</h4>
+                <li><a href="privacyPolicy.html">Privacy Policy</a></li>
+                <li><a href="copyright.html">CopyRight</a></li>
+                <li><a href="disclaimer.html">Disclaimer</a></li>
+            </div>
+            <div class="footer-3">
+                <h4>Contact Us</h4>
+                <div class="contact-info">
+                    <div class="info">
+                        <i class="fa fa-envelope"></i>
+                        <p>example@gmail.com</p>
+                    </div>
+                    <div class="info">
+                        <i class="fa fa-phone"></i>
+                        <p>xxxxxxxxxxxxxx</p>
+                    </div>
+                    <div class="info">
+                        <i class="fa fa-map-marker"></i>
+                        <p>xxxxxxxxxxxxxxxxxxx</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <p> &copy; 2025 Baral WAPDA Community Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        //Menu
+        var sidemenu = document.getElementById("sidemenu");
+        function openmenu() {
+            sidemenu.style.left = "0";
+        }
+        function closemenu() {
+            sidemenu.style.left = "-220px";
+        }
+    </script>
+</body>
+
+</html>
